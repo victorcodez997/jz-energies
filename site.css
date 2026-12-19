@@ -88,40 +88,32 @@ header .contact-link:hover{background:var(--gold);color:var(--ink)}
 .services-heading p{color:var(--dim);max-width:45ch;margin-top:16px}
 .services-heading .tag{color:var(--dim)}
 .service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
-.service-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;min-height:250px;padding:clamp(20px,2.1vw,32px);border-radius:16px;background:var(--ink);color:white}
-.service-card:before,.service-card:after{content:'';position:absolute;inset:0;pointer-events:none}
-.service-card:before{z-index:-2;background-image:var(--service-image);background-size:cover;background-position:var(--service-position,center);filter:blur(2px);transition:filter .4s}
-.service-card:after{z-index:-1;background:linear-gradient(180deg,#061b2b70,#041824b8 36%,#041824e0);transition:background-color .4s}
-.service-card:hover:before{filter:blur(1px)}
-.service-card:hover:after{background-color:#071e2a10}
-.service-electrical{--service-image:url('/jz-energies/images/service-wiring.webp');--service-position:50% 49%}
-.service-fence{--service-image:url('/jz-energies/images/service-fence.webp');--service-position:50% 25%}
-.service-smartHome{--service-image:url('/jz-energies/images/service-smart-home.webp');--service-position:36% 50%}
+.service-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;min-height:320px;border-radius:16px;background:var(--ink);color:white}
+.service-card:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:var(--service-image);background-size:cover;background-position:var(--service-position,center)}
+.service-caption{padding:clamp(32px,3vw,46px) clamp(17px,2vw,28px) clamp(18px,2vw,28px);background:linear-gradient(transparent,#041623e0 40px,#041623f5)}
+.service-electrical{--service-image:url('/jz-energies/images/service-wiring.webp?v=20261220');--service-position:50% 28%}
+.service-fence{--service-image:url('/jz-energies/images/service-fence.webp?v=20261220');--service-position:50% 25%}
+.service-smartHome{--service-image:url('/jz-energies/images/service-smart-home.webp?v=20261220');--service-position:60% 50%}
 .service-solar{--service-image:url('/jz-energies/images/tower.webp');--service-position:50% 5%}
-.service-intercom{--service-image:url('/jz-energies/images/service-intercom.webp');--service-position:45% 34%}
-.service-cctv{--service-image:url('/jz-energies/images/service-cctv.webp');--service-position:72% 35%}
-.service-industrial{--service-image:url('/jz-energies/images/service-industrial.webp');--service-position:50% 50%}
+.service-intercom{--service-image:url('/jz-energies/images/service-intercom.webp?v=20261220');--service-position:55% 34%}
+.service-cctv{--service-image:url('/jz-energies/images/service-cctv.webp?v=20261220');--service-position:55% 35%}
+.service-industrial{--service-image:url('/jz-energies/images/service-industrial.webp?v=20261220');--service-position:50% 50%}
 .service-card:first-child{grid-row:span 2}
-.service-icon{display:grid;place-items:center;color:var(--gold);width:52px;height:52px;border:1px solid #ffc0449e;border-radius:50%;background:#071e2a70}
-.service-icon .icon{width:25px;height:25px;stroke-width:1.7}
-.service-card h3{font-weight:680;font-size:clamp(21px,1.9vw,29px);line-height:1.13;letter-spacing:-.045em;margin:0 0 10px;text-shadow:0 2px 12px #0009;text-wrap:balance}
-.service-card:first-child h3{font-size:clamp(30px,3.3vw,52px)}
-.service-card p{font-size:clamp(15px,1.18vw,18px);line-height:1.5;color:#f3f6f8;max-width:34ch;text-shadow:0 1px 7px #0009;text-wrap:pretty}
+.service-card h3{font-weight:620;font-size:clamp(21px,1.9vw,29px);line-height:1.13;letter-spacing:-.045em;margin:0;text-shadow:0 2px 12px #0009;text-wrap:balance}
+.service-card:first-child h3{font-size:clamp(25px,3vw,44px)}
 .photo-credits{display:block;margin-top:14px;color:var(--dim);font-size:12px;text-decoration:underline;text-align:right}
 @media(max-width:1100px){
   .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .service-card:first-child{grid-row:auto;grid-column:span 2;min-height:240px}
+  .service-card:first-child{grid-row:auto;grid-column:span 2;min-height:320px}
 }
 @media(max-width:760px){
   .service-grid{gap:10px}
-  .service-card{min-height:230px;gap:15px;padding:17px 12px;border-radius:12px}
-  .service-card:first-child{min-height:240px;padding:24px}
+  .service-card{border-radius:12px}
+  .service-card:first-child{min-height:280px}
+  .service-caption{padding:32px 12px 14px}
+  .service-card:first-child .service-caption{padding-inline:18px}
   .service-card h3{font-size:clamp(18px,4.6vw,23px)}
   .service-card:first-child h3{font-size:32px}
-  .service-card p{font-size:14px;line-height:1.5}
-  .service-card:first-child p{font-size:16px}
-  .service-icon{width:40px;height:40px}
-  .service-icon .icon{width:22px;height:22px}
 }
 
 /* Portfolio and editorial pages */

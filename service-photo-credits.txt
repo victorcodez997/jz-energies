@@ -1,31 +1,5 @@
 JZ Energies - service photograph credits
 
-The external photographs are illustrative examples of the services. Images were resized and converted to WebP, then displayed with a slight blur and dark overlay.
+The wiring and fittings, electric fence, smart home automation, intercom, CCTV, and industrial wiring photographs are AI-generated illustrations of services in typical Nigerian settings. The solar power and battery backup card uses an installation photograph supplied by JZ Energies (elevated solar array).
 
-Wiring - "Person works on electrical connections inside a building.jpg", Shixart1985, CC BY 2.0
-Source: https://commons.wikimedia.org/wiki/File:Person_works_on_electrical_connections_inside_a_building.jpg
-License: https://creativecommons.org/licenses/by/2.0/
-
-Electric fence - "Security Electric Fence.JPG", PaktonDale, CC BY-SA 4.0
-Source: https://commons.wikimedia.org/wiki/File:Security_Electric_Fence.JPG
-License: https://creativecommons.org/licenses/by-sa/4.0/
-
-Smart home automation - "smart home control", Jakub Zerdzicki, Pexels
-Source: https://www.pexels.com/photo/smart-home-control-16423103/
-License: https://www.pexels.com/license/
-
-Solar installation - supplied by JZ Energies (elevated solar array).
-
-Intercom - "Video door-phone Akuvox.jpg", Georg Pik, CC0 1.0
-Source: https://commons.wikimedia.org/wiki/File:Video_door-phone_Akuvox.jpg
-License: https://creativecommons.org/publicdomain/zero/1.0/
-
-CCTV - "Security camera on a building (Unsplash).jpg", Rob Sarmiento, CC0 1.0
-Source: https://commons.wikimedia.org/wiki/File:Security_camera_on_a_building_(Unsplash).jpg
-License: https://creativecommons.org/publicdomain/zero/1.0/
-
-Industrial wiring - "Electrical-engineer-control-plc.jpg", Combustion2016, CC BY-SA 4.0
-Source: https://commons.wikimedia.org/wiki/File:Electrical-engineer-control-plc.jpg
-License: https://creativecommons.org/licenses/by-sa/4.0/
-
-Each Wikimedia Commons photograph is available under its listed license. The resized WebP versions of ShareAlike photographs are available under the same respective license.
+Portfolio and training photographs are supplied by JZ Energies.
