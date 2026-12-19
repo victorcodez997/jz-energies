@@ -93,7 +93,7 @@ header .contact-link:hover{background:var(--gold);color:var(--ink)}
 .service-caption{padding:clamp(32px,3vw,46px) clamp(17px,2vw,28px) clamp(18px,2vw,28px);background:linear-gradient(transparent,#041623e0 40px,#041623f5)}
 .service-electrical{--service-image:url('/jz-energies/images/service-wiring.webp?v=20261220');--service-position:50% 28%}
 .service-fence{--service-image:url('/jz-energies/images/service-fence.webp?v=20261220');--service-position:50% 25%}
-.service-smartHome{--service-image:url('/jz-energies/images/service-smart-home.webp?v=20261220');--service-position:60% 50%}
+.service-smartHome{--service-image:url('/jz-energies/images/service-smart-home.webp?v=20261220b');--service-position:30% 50%}
 .service-solar{--service-image:url('/jz-energies/images/tower.webp');--service-position:50% 5%}
 .service-intercom{--service-image:url('/jz-energies/images/service-intercom.webp?v=20261220');--service-position:55% 34%}
 .service-cctv{--service-image:url('/jz-energies/images/service-cctv.webp?v=20261220');--service-position:55% 35%}
