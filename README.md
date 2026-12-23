@@ -1,3 +1,3 @@
 # JZ Energies — public website preview
 
-Static website preview. Contact details and course schedule are samples. Registration and enquiry forms are disabled.
+Static website with direct WhatsApp enquiries and training registration. Confirm the advertised course details before publication.
