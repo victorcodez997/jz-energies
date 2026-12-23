@@ -11,7 +11,7 @@ function menu(open) {
 }
 toggle.onclick=()=>menu(!document.body.classList.contains('open'))
 one('header nav').onclick=()=>menu(false)
-one('.contact-link').onclick=()=>menu(false)
+one('header .social-links').onclick=()=>menu(false)
 matchMedia('(max-width:920px)').onchange=()=>menu(false)
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && document.body.classList.contains('open')){
