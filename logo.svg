@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 40 960 960" width="512" height="512">
+  <title>JZ Energies</title>
+  <defs>
+    <linearGradient id="rails" gradientUnits="userSpaceOnUse" x1="541" y1="545" x2="872" y2="430">
+      <stop stop-color="#073693"/>
+      <stop offset=".3" stop-color="#048dd8"/>
+      <stop offset=".52" stop-color="#05b7f7"/>
+      <stop offset=".72" stop-color="#048dd8"/>
+      <stop offset="1" stop-color="#073693"/>
+    </linearGradient>
+    <linearGradient id="bolt" gradientUnits="userSpaceOnUse" x1="0" y1="73" x2="0" y2="966">
+      <stop stop-color="#30343a"/>
+      <stop offset=".12" stop-color="#30343a"/>
+      <stop offset=".29" stop-color="#04b8fa"/>
+      <stop offset=".75" stop-color="#04b8fa"/>
+      <stop offset=".9" stop-color="#30343a"/>
+      <stop offset="1" stop-color="#30343a"/>
+    </linearGradient>
+  </defs>
+  <path fill="#ffb400" d="M538 96
+    C564 190 643 254 736 272
+    L733 277
+    C566 231 400 361 400 536
+    C400 648 470 742 570 781
+    L567 786
+    C485 758 496 732 383 812
+    C445 739 446 583 271 621
+    C401 536 419 533 127 404
+    C393 436 489 414 295 289
+    C513 334 565 307 538 96Z"/>
+  <path fill="url(#rails)" d="M485 448L677 379L634 463L485 522Z
+    M728 362L939 286V346L697 437Z
+    M485 618L703 551L655 633L485 693Z
+    M785 525L939 476V536L726 610Z"/>
+  <path fill="url(#bolt)" d="M840 73L688 445L888 369L466 966L715 544L576 586Z"/>
+</svg>
