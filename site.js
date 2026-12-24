@@ -7,9 +7,12 @@ function menu(open) {
   toggle.setAttribute('aria-expanded',String(open))
   toggle.setAttribute('aria-label',open?'Close menu':'Open menu')
   one('main').inert=one('footer').inert=open
-  if(open) one('header nav a').focus()
 }
-toggle.onclick=()=>menu(!document.body.classList.contains('open'))
+toggle.onclick=event=>{
+  const opening=!document.body.classList.contains('open')
+  menu(opening)
+  if(opening && event.detail===0) one('header nav a').focus()
+}
 one('header nav').onclick=()=>menu(false)
 one('header .social-links').onclick=()=>menu(false)
 matchMedia('(max-width:920px)').onchange=()=>menu(false)
@@ -81,13 +84,6 @@ if(film){
     film.play().catch(()=>{play.hidden=false})
   }
   film.addEventListener('playing',()=>{play.hidden=true})
-}
-
-const hours=one('#hours')
-if(hours) hours.oninput=()=>{
-  const duration=hours.value+(hours.value==='1'?' hour':' hours')
-  hours.setAttribute('aria-valuetext',duration+' per day')
-  one('#energy').value=duration+' × 60 W = '+(hours.valueAsNumber*60)+' Wh per day'
 }
 
 const filters=all('[data-filter]')
