@@ -59,6 +59,7 @@ const reelObserver=new IntersectionObserver(entries=>{
 reels.forEach((reel,index)=>{
   const strip=one('.photo-strip',reel)
   const photos=all('img',strip)
+  const caption=reel.nextElementSibling?.matches('figcaption') ? reel.nextElementSibling : null
   const state={visible:false,index:0,direction:1}
   reelState.set(reel,state)
   reelObserver.observe(reel)
@@ -69,6 +70,7 @@ reels.forEach((reel,index)=>{
     state.index+=state.direction
     strip.style.transform='translateX('+(-100*state.index)+'%)'
     photos.forEach((photo,i)=>photo.setAttribute('aria-hidden',String(i!==state.index)))
+    if(caption) caption.textContent=photos[state.index].alt
   },4800+(index%4)*650)
 })
 
