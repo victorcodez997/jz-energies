@@ -56,27 +56,28 @@ nav a[aria-current],nav a:hover{font-weight:600}
 /* Cover */
 .hero{position:relative;isolation:isolate;background:#062234;color:white;overflow:hidden;height:max(680px,100svh);min-height:48vw;max-height:1200px;touch-action:pan-y pinch-zoom}
 .scenery,.slide,.art,.slide:after,.shade{position:absolute;inset:0;pointer-events:none}
-.scenery{z-index:-1}
 .photo-sky{height:100%;width:100%;object-position:73% 54%}
 .shade{background:linear-gradient(90deg,rgba(1,17,30,.57),rgba(3,24,38,.22) 43%,transparent 73%),linear-gradient(#031b2c63,transparent 28%)}
-.slide{display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity 1s ease-in-out, visibility 0s 1s}
+.slide{display:flex;align-items:center;isolation:isolate;overflow:hidden;opacity:0;visibility:hidden;background:#062234;transition:opacity 1s ease-in-out,visibility 0s 1s}
 .slide.active{opacity:1;visibility:visible;transition-delay:0s;pointer-events:auto}
-.art{transform-origin:75% 65%}
-.group-photo{
-  display:flex;align-items:center;justify-content:center;
-  padding:calc(var(--header) + 2vh) var(--gutter) 7vh 51%;
-  background:linear-gradient(95deg,#031929ad,#062234e6)
-}
-.group-photo img{
-  max-width:100%;max-height:100%;width:auto;height:auto;border-radius:20px
-}
-.art .photo-joseph{height:clamp(98%,60vw,121%);width:auto;max-width:56vw;object-fit:contain;object-position:top;position:absolute;top:max(calc(var(--header) + 4%),16%);left:calc(50% + min(22vw,375px));transform:translateX(-50%)}
-.art :is(.photo-outdoor,.photo-teaching){position:absolute;inset:0 0 0 auto;width:60%;height:100%;object-position:50% 34%;mask-image:linear-gradient(to right,transparent,black 38%)}
-.art:has(.photo-outdoor,.photo-teaching){background:linear-gradient(90deg,#051b2c 0%,#0b3448ed 56%,#0b3448 75%)}
 .slide:after{content:'';background:linear-gradient(0deg,rgba(1,12,21,.83),rgba(2,14,25,.28) 13%,transparent 31%)}
-.slide:has(.photo-outdoor,.photo-teaching):after{background:linear-gradient(#021b2c9c,transparent 30%,transparent 65%,#031320d9),linear-gradient(90deg,transparent 40%,#0313203d 60%,transparent)}
+.art .photo-joseph{height:clamp(98%,60vw,121%);width:auto;max-width:56vw;object-fit:contain;object-position:top;position:absolute;top:max(calc(var(--header) + 4%),16%);left:calc(50% + min(22vw,375px));transform:translateX(-50%)}
+
+/* Each photograph blends into its own backdrop. */
+.slide:not(.scene-joseph){background:var(--tone,#092538)}
+.scene-alpsolar{--tone:#182925;--backdrop:url('/jz-energies/images/alpsolar.webp');--image-width:52%;--focus:0% 1%;--fade:9%}
+.scene-handshake{--tone:#101a31;--backdrop:url('/jz-energies/images/handshake.webp');--image-width:57%;--focus:50% 6%;--fade:30%}
+.scene-graduates{--image-top:var(--header);--tone:#0a221f;--backdrop:url('/jz-energies/images/graduates.webp')}
+.scene-team{--image-top:min(0px,calc(var(--header) + 1.5vh - 13vw));--upper-edge:21%;--tone:#2b211c;--backdrop:url('/jz-energies/images/team.webp')}
+.scene-workshop{--tone:#142526;--backdrop:url('/jz-energies/images/workshop.webp');--image-width:69%;--focus:54% 32%}
+.slide:not(.scene-joseph) .art:before{content:'';position:absolute;inset:-6%;background:var(--backdrop,linear-gradient(90deg,#051b2c,#0b3448)) center/cover;filter:blur(32px);opacity:.32}
+.slide:not(.scene-joseph) .art img{position:absolute;right:0;width:var(--image-width,60%);height:100%;object-position:var(--focus,50% 34%);mask-image:linear-gradient(90deg,transparent,#000 var(--fade,38%))}
+.slide:not(.scene-joseph):after{background:linear-gradient(#01111fe6,transparent 25%,transparent 65%,#031320c9),linear-gradient(90deg,#021520a3,transparent 54%)}
+.slide.panorama .art img{width:100%;height:auto;top:var(--image-top,0);mask-image:linear-gradient(transparent,#000 10%,#000 78%,transparent)}
+.slide.panorama:after{background:linear-gradient(180deg,#02101af0,transparent 24%,transparent 46%,#02111c99 66%,#020f1bf5 99%)}
 .content{position:relative;z-index:1;padding-top:2.5vh}
-.active .content{transform:none}
+.slide .content{opacity:0;transition:opacity .32s ease}
+.slide.active .content{opacity:1;transition:opacity .55s .38s ease}
 .content .tag{font-size:clamp(12px,.95vw,16px);letter-spacing:.19em;gap:16px;margin-bottom:clamp(20px,1.8vw,34px)}
 .content :is(h1,h2){font-size:min(9.15vw,158px);line-height:1.04;letter-spacing:-.068em;word-spacing:.025em;font-weight:600;margin-left:-.05em;white-space:nowrap}
 .content h2{font-size:min(8.6vw,148px)}
@@ -84,6 +85,14 @@ nav a[aria-current],nav a:hover{font-weight:600}
 .content :is(h1,h2) span{color:var(--gold)}
 .content p{max-width:min(36vw,596px);margin-top:clamp(18px,1.6vw,32px);font-size:clamp(18px,1.52vw,26px);line-height:1.52;color:#f0f3f5;font-weight:400;text-wrap:pretty}
 .content .actions{margin-top:clamp(30px,2.7vw,51px)}
+
+@media(min-width:761px) and (aspect-ratio > 6/5), (min-width:1481px){
+  .panorama .content{align-self:end;display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px 28px;padding:0 0 clamp(42px,7vh,90px)}
+  .panorama .content .tag{margin:0}
+  .panorama .content h2{font-size:min(7vw,12vh,128px)}
+  .panorama .content p{max-width:46ch;margin:0}
+  .panorama .actions{grid-column:2;grid-row:1/4;margin:0}
+}
 
 /* Services */
 .services{position:relative;isolation:isolate;overflow:hidden;background:white;color:var(--ink)}
@@ -212,7 +221,7 @@ address div,.contact-phone{display:flex;align-items:center;gap:10px}
 [hidden]{display:none!important}
 
 @media(min-width:1656px){
-  .hero{min-height:880px}
+  .hero{min-height:max(880px,48vw)}
   .art .photo-joseph{max-width:900px}
   .btn{font-size:18px;min-height:62px}
 }
@@ -258,20 +267,26 @@ address div,.contact-phone{display:flex;align-items:center;gap:10px}
   .scenery{bottom:29%}
   .shade{background:linear-gradient(#00142299,transparent 36%)}
   .photo-sky{object-position:88% center}
-  .art{transform-origin:50% 35%}
-  .group-photo{
-    padding:calc(var(--header) + 2.5svh) var(--gutter) 0;
-    bottom:39%;background:linear-gradient(#041b2bd9,#062234ad)
-  }
   .art .photo-joseph{top:calc(var(--header) + 2.5%);left:50%;height:69%;max-width:none}
-  .art :is(.photo-outdoor,.photo-teaching){width:100%;height:74%;mask-image:none;object-position:50% 28%}
-  .slide:has(.group-photo):after{background:linear-gradient(0deg,#031725 29%,transparent 49%)}
-  .slide:after,.slide:has(.photo-outdoor,.photo-teaching):after{background:linear-gradient(0deg,#031725 27%,#041827f2 39%,#031727b5 51%,transparent 65%,transparent 85%,#031827bc)}
+  .slide:not(.scene-joseph) .art img{width:100%;height:74%;mask-image:none;object-position:var(--mobile-focus,50% 28%)}
+  .scene-alpsolar{--mobile-focus:0% 3%}
+  .scene-handshake{--mobile-focus:50% 4%}
+  .scene-workshop{--mobile-focus:46% 50%}
+  .slide:is(.scene-alpsolar,.scene-handshake) .art img{top:5%;mask-image:linear-gradient(transparent,#000 10%,#000 82%,transparent)}
+  .slide.panorama .art img{top:clamp(51%,calc(34% + 20vw),58%);height:auto;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 var(--upper-edge,10%),#000 69%,transparent)}
+  .slide.scene-team .art img{top:51%}
+  .slide:after,.slide:not(.scene-joseph):after{background:linear-gradient(0deg,#031725 27%,#041827f2 39%,#031727ad 51%,transparent 65%,transparent 85%,#031827de)}
+  .slide.panorama:after{background:linear-gradient(#041623bc,transparent 38%,transparent 58%,#031725 86%)}
+  .panorama .content{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:var(--header)}
+  .panorama .content .actions{margin-bottom:auto}
+  .panorama .content h2{margin-bottom:min(64vw,clamp(290px,45svh,540px))}
+  .scene-team .content h2{margin-bottom:min(70vw,clamp(300px,46svh,550px))}
   .content{text-align:center;padding:0 0 clamp(44px,7svh,96px)}
   .content .tag{justify-content:center;gap:12px;font-size:clamp(10px,2.7vw,14px);margin-bottom:13px;letter-spacing:.17em}
   .content :is(h1,h2){font-size:min(15vw,10svh,108px);margin-left:0}
   .content p{max-width: min(94%,460px);margin:16px auto 0;font-size:clamp(16px,3.7vw,20px);line-height:1.48;text-wrap:balance}
   .content .actions{justify-content:center;margin-top:24px;gap:12px}
+  .panorama .content .tag,.panorama .content p{margin-top:auto}
   .hero .btn{min-height:50px;padding-inline:20px;font-size:15px}
   
   .round{width:42px;height:42px}
@@ -279,7 +294,7 @@ address div,.contact-phone{display:flex;align-items:center;gap:10px}
 @media(min-width:761px) and (max-aspect-ratio:6/5) and (max-width:1480px){
   .hero{height:max(880px,100svh)}
   .art .photo-joseph{height:65%}
-  .art :is(.photo-outdoor,.photo-teaching){object-position:50% 37%}
+  .scene-outdoor,.scene-teaching{--mobile-focus:50% 37%}
 }
 @media(max-width:760px){
   :root{--header:70px;--gutter:5.7vw}
