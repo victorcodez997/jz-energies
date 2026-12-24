@@ -39,7 +39,7 @@ if(hero){
         slide.classList.toggle('active',index===current)
       })
       schedule()
-    },6500)
+    },5500)
   }
   hero.addEventListener('focusin',schedule)
   hero.addEventListener('focusout',()=>requestAnimationFrame(schedule))

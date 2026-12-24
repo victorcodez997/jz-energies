@@ -59,10 +59,17 @@ nav a[aria-current],nav a:hover{font-weight:600}
 .scenery{z-index:-1}
 .photo-sky{height:100%;width:100%;object-position:73% 54%}
 .shade{background:linear-gradient(90deg,rgba(1,17,30,.57),rgba(3,24,38,.22) 43%,transparent 73%),linear-gradient(#031b2c63,transparent 28%)}
-.slide{display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity 1.4s ease-in-out, visibility 0s 1.4s}
+.slide{display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity 1s ease-in-out, visibility 0s 1s}
 .slide.active{opacity:1;visibility:visible;transition-delay:0s;pointer-events:auto}
 .art{transform-origin:75% 65%}
-.active .art{transform:none}
+.group-photo{
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(var(--header) + 2vh) var(--gutter) 7vh 51%;
+  background:linear-gradient(95deg,#031929ad,#062234e6)
+}
+.group-photo img{
+  max-width:100%;max-height:100%;width:auto;height:auto;border-radius:20px
+}
 .art .photo-joseph{height:clamp(98%,60vw,121%);width:auto;max-width:56vw;object-fit:contain;object-position:top;position:absolute;top:max(calc(var(--header) + 4%),16%);left:calc(50% + min(22vw,375px));transform:translateX(-50%)}
 .art :is(.photo-outdoor,.photo-teaching){position:absolute;inset:0 0 0 auto;width:60%;height:100%;object-position:50% 34%;mask-image:linear-gradient(to right,transparent,black 38%)}
 .art:has(.photo-outdoor,.photo-teaching){background:linear-gradient(90deg,#051b2c 0%,#0b3448ed 56%,#0b3448 75%)}
@@ -174,7 +181,6 @@ details p{font-size:17px;margin:0 32px 25px 38px}
 .dark .field-photos figcaption{color:#dce6ec}
 .class-photos figcaption{text-align:center;min-height:3em}
 .field-photos figcaption,.class-photos figcaption{margin-top:14px;color:var(--dim);font-size:clamp(15px,1.15vw,19px);line-height:1.5}
-.frame .photo-alpsolar{object-position:left 25%}
 .class-photos{padding-bottom:8vw}
 .class-showcase{width:100%;height:min(52vw,720px);border-radius:20px}.class-showcase img{object-fit:contain}
 
@@ -253,8 +259,13 @@ address div,.contact-phone{display:flex;align-items:center;gap:10px}
   .shade{background:linear-gradient(#00142299,transparent 36%)}
   .photo-sky{object-position:88% center}
   .art{transform-origin:50% 35%}
+  .group-photo{
+    padding:calc(var(--header) + 2.5svh) var(--gutter) 0;
+    bottom:39%;background:linear-gradient(#041b2bd9,#062234ad)
+  }
   .art .photo-joseph{top:calc(var(--header) + 2.5%);left:50%;height:69%;max-width:none}
   .art :is(.photo-outdoor,.photo-teaching){width:100%;height:74%;mask-image:none;object-position:50% 28%}
+  .slide:has(.group-photo):after{background:linear-gradient(0deg,#031725 29%,transparent 49%)}
   .slide:after,.slide:has(.photo-outdoor,.photo-teaching):after{background:linear-gradient(0deg,#031725 27%,#041827f2 39%,#031727b5 51%,transparent 65%,transparent 85%,#031827bc)}
   .content{text-align:center;padding:0 0 clamp(44px,7svh,96px)}
   .content .tag{justify-content:center;gap:12px;font-size:clamp(10px,2.7vw,14px);margin-bottom:13px;letter-spacing:.17em}
