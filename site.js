@@ -69,6 +69,20 @@ reels.forEach((reel,index)=>{
   },4800+(index%4)*650)
 })
 
+const film=one('.training-film video')
+if(film){
+  const play=one('.play-film')
+  film.controls=false
+  play.hidden=false
+  play.onclick=()=>{
+    play.hidden=true
+    film.controls=true
+    film.focus()
+    film.play().catch(()=>{play.hidden=false})
+  }
+  film.addEventListener('playing',()=>{play.hidden=true})
+}
+
 const hours=one('#hours')
 if(hours) hours.oninput=()=>{
   const duration=hours.value+(hours.value==='1'?' hour':' hours')
